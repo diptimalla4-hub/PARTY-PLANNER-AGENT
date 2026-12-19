@@ -1,0 +1,249 @@
+@import "tailwindcss";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
+@import "@fontsource/geist/600.css";
+
+:root {
+  --bg: #F7F4FB;
+  --surface: rgba(255, 255, 255, 0.54);
+  --card: rgba(255, 255, 255, 0.68);
+  --card-popover: rgba(255, 255, 255, 0.92);
+  --ink: #1F182B;
+  --ink-inverse: #FFFFFF;
+  --muted: #6E6282;
+  --line: rgba(214, 196, 234, 0.65);
+  --chip-bg: rgba(255, 255, 255, 0.72);
+  --pill-glass: rgba(255, 255, 255, 0.66);
+  --pill-glass-border: rgba(255, 255, 255, 0.88);
+  --shadow-panel:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(216, 196, 238, 0.35),
+    0 30px 72px -22px rgba(145, 102, 188, 0.24),
+    0 8px 24px -8px rgba(220, 128, 190, 0.14);
+  --shadow-card:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 14px 32px -14px rgba(145, 102, 188, 0.18),
+    0 4px 12px -4px rgba(236, 130, 196, 0.12);
+  --shadow-nav:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 38px -10px rgba(140, 98, 182, 0.26);
+  --ease-poppy: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.45;
+  background-color: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+/* Visible keyboard focus rings */
+:focus-visible {
+  outline: 2px solid #C084FC;
+  outline-offset: 2px;
+}
+
+/* Frosted glass shells allowing floating 3D shapes to show through softly */
+.glass-panel {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(250, 245, 255, 0.44) 100%);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow: var(--shadow-panel);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(252, 247, 255, 0.56) 100%);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 6px 18px -8px rgba(145, 102, 188, 0.18);
+}
+
+/* Voice gradient card — frosted lavender, pastel pink & soft magenta */
+.voice-gradient-card {
+  background:
+    radial-gradient(120% 78% at 50% 105%, rgba(244, 114, 182, 0.72) 0%, rgba(244, 114, 182, 0.34) 44%, transparent 74%),
+    linear-gradient(180deg, rgba(221, 214, 254, 0.88) 0%, rgba(245, 208, 254, 0.84) 48%, rgba(251, 207, 232, 0.92) 100%);
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.84);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.86),
+    inset 0 -4px 16px rgba(236, 72, 153, 0.12),
+    0 24px 50px -18px rgba(217, 108, 198, 0.44);
+}
+
+/* Water-like liquid hover distortion & soft caustics */
+.liquid-interactive {
+  position: relative;
+  transition:
+    transform 0.42s var(--ease-poppy),
+    box-shadow 0.42s var(--ease-poppy),
+    border-color 0.32s var(--ease-poppy);
+}
+
+.liquid-interactive:hover {
+  border-color: rgba(255, 255, 255, 0.96);
+}
+
+.liquid-caustic {
+  position: absolute;
+  inset: -12%;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    180px circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(251, 207, 232, 0.42) 32%,
+    rgba(221, 214, 254, 0.24) 58%,
+    transparent 76%
+  );
+  filter: url(#poppy-liquid-caustic);
+  mix-blend-mode: soft-light;
+  transition: opacity 0.36s var(--ease-poppy);
+}
+
+.liquid-caustic-pastel {
+  background: radial-gradient(
+    190px circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.32) 38%,
+    rgba(245, 208, 254, 0.18) 62%,
+    transparent 78%
+  );
+  mix-blend-mode: overlay;
+}
+
+.liquid-caustic-dark {
+  background: radial-gradient(
+    140px circle at var(--lx, 50%) var(--ly, 50%),
+    rgba(251, 207, 232, 0.46) 0%,
+    rgba(196, 181, 253, 0.25) 45%,
+    transparent 75%
+  );
+  mix-blend-mode: screen;
+}
+
+.liquid-interactive:hover .liquid-caustic,
+.liquid-interactive:focus-visible .liquid-caustic {
+  opacity: 1;
+}
+
+@keyframes poppy-liquid-ripple {
+  0% {
+    width: 14px;
+    height: 14px;
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.8);
+    filter: blur(0px);
+  }
+  65% {
+    opacity: 0.32;
+    filter: blur(1px);
+  }
+  100% {
+    width: 240px;
+    height: 240px;
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.15);
+    filter: blur(3px);
+  }
+}
+
+.liquid-ripple-ring {
+  position: absolute;
+  border-radius: 9999px;
+  border-width: 1.5px;
+  border-style: solid;
+  pointer-events: none;
+  animation: poppy-liquid-ripple 0.85s cubic-bezier(0.16, 0.84, 0.32, 1) forwards;
+}
+
+/* Custom subtle scrollbars */
+.poppy-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(196, 181, 253, 0.55) transparent;
+}
+
+.poppy-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.poppy-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.poppy-scroll::-webkit-scrollbar-thumb {
+  background: rgba(196, 181, 253, 0.55);
+  border-radius: 9999px;
+}
+
+/* Safe area helpers */
+.safe-top {
+  padding-top: max(14px, env(safe-area-inset-top));
+}
+
+.safe-bottom-nav {
+  bottom: max(16px, env(safe-area-inset-bottom));
+}
+
+.safe-bottom-pad {
+  padding-bottom: calc(92px + env(safe-area-inset-bottom));
+}
+
+/* Typography helpers */
+.headline-type {
+  font-size: clamp(24px, 2.7vw, 31px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
